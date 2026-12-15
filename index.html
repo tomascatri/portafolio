@@ -1426,7 +1426,15 @@ html { scroll-padding-top:92px }
 }
 .stars i { animation:twinkle 3.6s steps(5) infinite }
 @keyframes twinkle { 0%,100% { opacity:.4; scale:.65 } 52% { opacity:1; scale:1.15 } }
-.identity { z-index:1 }
+.identity { z-index:1; position:relative }
+.identity::before {
+  content:""; position:absolute; inset:-12px 5% -12px -5%; z-index:-1;
+  background:linear-gradient(90deg,#08091a 66%,transparent);
+  filter:blur(16px); opacity:.86; pointer-events:none;
+}
+@media(max-width:820px){
+  .identity::before { inset:-4px -8px; background:#090a23; opacity:.92; filter:blur(12px) }
+}
 .font-ready .hero-name { font-size:31cqw }
 .hero-name-real { filter:drop-shadow(0 .04em #193175) }
 .hero-name-blue { color:#32bcff }
