@@ -268,11 +268,7 @@ section{
   overflow:hidden;
 }
 
-html.intro-seen .hero-name-real .letter{
-  animation:none !important;
-  opacity:1 !important;
-  transform:none !important;
-}
+
 .hero-name{
   font-family:var(--font-pixel);
   font-size:clamp(100px, 21vw, 360px);
@@ -298,20 +294,7 @@ html.intro-seen .hero-name-real .letter{
   flex-wrap:nowrap;
 }
 .hero-name-blue{ color:var(--color-blue); }
-.hero-name-real .letter{
-  display:inline-block;
-  opacity:0;
-  transform-origin:bottom center;
-  transform:translateY(-220px) scaleY(1.15) scaleX(0.92);
-  animation:letterDrop 0.5s cubic-bezier(.55,0,.85,.35) forwards;
-}
-@keyframes letterDrop{
-  0%{ opacity:0; transform:translateY(-220px) scaleY(1.2) scaleX(0.9); text-shadow:3px -2px 0 var(--color-pink), -3px 2px 0 var(--color-blue); }
-  58%{ opacity:1; transform:translateY(0) scaleY(0.72) scaleX(1.22); text-shadow:none; }
-  72%{ transform:translateY(-10px) scaleY(1.08) scaleX(0.95); }
-  86%{ transform:translateY(3px) scaleY(0.97) scaleX(1.02); }
-  100%{ opacity:1; transform:translateY(0) scaleY(1) scaleX(1); text-shadow:none; }
-}
+.hero-name-real .letter{ display:inline-block }
 .hero-name-real{
   position:relative;
   z-index:2;
@@ -1439,7 +1422,7 @@ html { scroll-padding-top:92px }
 .hero-name-real { filter:drop-shadow(0 .04em #193175) }
 .hero-name-blue { color:#32bcff }
 .hero-sub p { color:#e2e8ff; max-width:45ch }
-.hero-sub { animation:staggerRise .7s .65s backwards }
+
 .space-art { position:relative; width:100%; aspect-ratio:1; display:grid; place-items:center }
 .orbit-track {
   position:absolute; width:113%; height:43%; border:1px solid #7eb9ff88;
@@ -1448,7 +1431,6 @@ html { scroll-padding-top:92px }
 .orbit-track i { --size:32px; left:0; top:50%; translate:-50% -50%; color:#ffe092; rotate:28deg }
 .pan { width:65%; position:relative; display:block; border:0; padding:0; background:none; touch-action:manipulation }
 .pan-flight,.pan-drift,.pan-sprite { display:block; width:100%; overflow:visible }
-.pan-flight { animation:panArrival 1.65s cubic-bezier(.2,.7,.22,1) both }
 .pan-drift { animation:panFloat 5s ease-in-out 1.65s infinite; rotate:9deg }
 .pan-sprite { filter:drop-shadow(0 0 22px #ffc65435); transition:scale .35s }
 .pan:hover .pan-sprite,.pan:focus-visible .pan-sprite { scale:1.06 }
@@ -1489,9 +1471,117 @@ html { scroll-padding-top:92px }
   .hero-name { transform:none!important; scale:1!important }
 
 }
+/* Encuadre de apertura: independiente de la retícula editorial */
+:root { --edge:clamp(18px,3.2vw,86px); --hud:clamp(68px,9svh,90px) }
+header.nav {
+  position:fixed; inset:0 0 auto; height:var(--hud); padding:0 var(--edge);
+  background:rgba(5,6,16,.87);
+}
+.nav .logo { padding-inline:0 }
+#inicio {
+  grid-template-columns:57% 43%; min-height:100svh;
+  padding:calc(var(--hud) + 3.5svh) var(--edge) 13svh;
+}
+.space-art { max-width:75svh; justify-self:center }
+.hero-name { line-height:.735 }
+.font-ready .hero-name { font-size:min(33cqw,29svh) }
+.hero-name-real .letter { position:relative; transform-origin:center 80% }
+.hero-sub { margin-top:clamp(12px,2.6svh,34px) }
+.hero-sub p { max-width:53ch; margin-bottom:clamp(14px,2.4svh,28px); line-height:1.55 }
+.role { margin-bottom:clamp(24px,4.5svh,60px) }
+.pan-drift { animation-delay:0s }
+.sky-depth {
+  position:absolute; bottom:0; left:0; width:100%; height:200%;
+  z-index:-1; pointer-events:none; image-rendering:pixelated;
+}
+#inicio::before {
+  content:""; position:absolute; inset:0; z-index:-2; opacity:0;
+  background:radial-gradient(ellipse at 45% 40%,#111742,#030412 70%);
+}
+@media(max-width:820px) {
+  :root { --hud:64px }
+  #inicio { grid-template-columns:100%; padding-block:calc(var(--hud) + 1.4svh) 11svh }
+  .space-art { width:min(63vw,32svh,360px); margin-bottom:1.8svh }
+  .identity { max-width:620px }
+  .font-ready .hero-name { font-size:min(32.5cqw,20svh) }
+  .role { margin-bottom:2.8svh }
+  .hero-sub { margin-top:1.8svh }
+  .hero-sub p { margin:0 auto 1.8svh; line-height:1.45 }
+}
+@media(min-width:821px) and (max-height:720px) {
+  .hero-sub p { font-size:14px; line-height:1.4; max-width:60ch }
+  .font-ready .hero-name { font-size:min(33cqw,26svh) }
+}
+@media(prefers-reduced-motion:no-preference) {
+  /* 0–1.55 s: descenso con paralaje; 1.12 s: HUD; 1.55 s: firma y mascota. */
+  .opening #inicio::before { animation:nightFade 1.6s both }
+  .opening .sky-depth { animation:farStars 1.66s cubic-bezier(.44,0,.17,1) backwards }
+  .opening .stars { animation:nearStars 1.64s cubic-bezier(.49,0,.16,1) backwards }
+  .opening .sky { animation:earthRise 1.12s .46s cubic-bezier(.3,.05,.19,1) backwards }
+  .opening header.nav { animation:hudDown .58s 1.12s cubic-bezier(.2,.82,.25,1.14) backwards }
+  .opening .identity::before { animation:fadeIn .6s 1.42s backwards }
+  .opening .role { animation:staggerRise .48s 1.5s backwards }
+  .opening .hero-name-real .letter {
+    animation:stamp .71s calc(1.55s + var(--beat)) cubic-bezier(.23,.64,.29,1) backwards;
+  }
+  .opening .hero-name-blue .letter { --entry: .75em }
+  .opening .hero-name-real { animation:impactBeat .35s 2.54s backwards }
+  .opening .hero-sub { animation:staggerRise .58s 2.3s backwards }
+  .opening .orbit-track { animation:orbitIn .92s 1.56s backwards }
+  .opening .pan-flight { animation:panArrival 1.32s 1.47s cubic-bezier(.22,.65,.28,1) backwards }
+  
+  .opening .hero-name-blue .letter:last-child::after,
+  .opening .hero-name-blue .letter:last-child::before {
+    content:""; position:absolute; left:85%; top:17%; pointer-events:none;
+    width:.55em; height:.55em; translate:-50% -50%;
+    background:#fffce0; clip-path:polygon(50% 0,56% 40%,67% 33%,61% 44%,100% 50%,61% 56%,67% 67%,56% 60%,50% 100%,44% 60%,33% 67%,39% 56%,0 50%,39% 44%,33% 33%,44% 40%);
+    animation:oFlash .85s 2.79s both;
+  }
+  .opening .hero-name-blue .letter:last-child::before {
+    width:.95em; height:.95em; clip-path:none; background:radial-gradient(closest-side,#fff 3%,#fff39cdf 13%,#ffbb3355 37%,transparent 90%);
+  }
+}
+@keyframes nightFade { 0%,22% {opacity:1} 100% {opacity:0} }
+@keyframes fadeIn { from {opacity:0} }
+@keyframes farStars { from {transform:translateY(39%) scale(1.12)} }
+@keyframes nearStars { from {transform:translateY(94%) scale(1.35)} }
+@keyframes earthRise { from {transform:translateY(43%) scale(1.2);filter:brightness(2)} }
+@keyframes hudDown { from {transform:translateY(-105%)} }
+@keyframes orbitIn { from {opacity:0;transform:rotate(14deg) scale(.15)} }
+@keyframes stamp {
+  0% {opacity:0; transform:perspective(5em) translateY(var(--entry,-.8em)) translateZ(2em) rotateX(65deg) scale(1.4)}
+  32% {opacity:1; text-shadow:.05em 0 #ff3977,-.05em 0 #12cdff}
+  58% {transform:translateY(.02em) scale(1.06,.78);text-shadow:0 0 .08em #bdfaff}
+  79% {transform:translateY(-.025em) scale(.97,1.07);text-shadow:none}
+  100% {transform:none}
+}
+@keyframes impactBeat { 0%,100% {transform:none} 22% {transform:translateY(.021em)} 54% {transform:translateY(-.009em)} }
+@keyframes oFlash {
+  0% {opacity:0;transform:scale(.05) rotate(-40deg)}
+  22% {opacity:1;transform:scale(1.32) rotate(0)}
+  48% {opacity:1;transform:scale(.78) rotate(15deg)}
+  100% {opacity:0;transform:scale(0) rotate(80deg)}
+}
+.opening .stars::after {
+  content:""; position:absolute; left:72%; top:-45%;
+  width:clamp(80px,14vw,250px); height:3px;
+  background:linear-gradient(90deg,#fff 2%,#72dcff 5%,#509aff66 40%,transparent);
+  opacity:0; animation:comet .77s .06s linear backwards;
+}
+@keyframes comet {
+  0% {transform:translate(18vw,-10vh) rotate(-28deg);opacity:0}
+  25%,55% {opacity:1}
+  100% {transform:translate(-48vw,32vh) rotate(-28deg);opacity:0}
+}
 </style>
 </head>
 <body class="scanlines-overlay">
+<script type="text/javascript">
+  // La apertura no interrumpe enlaces a proyectos o secciones.
+  if (!location.hash || location.hash === '#inicio') {
+    document.documentElement.classList.add('opening');
+  }
+</script>
 
 <!-- Cursor Cuadrado Amarillo Retro -->
 <div id="custom-cursor"></div>
@@ -1520,28 +1610,28 @@ html { scroll-padding-top:92px }
 
   <!-- INICIO -->
   <section id="inicio" class="hero">
-    <canvas class="sky" aria-hidden="true"></canvas><div class="stars" aria-hidden="true"></div>
+    <canvas class="sky-depth" aria-hidden="true"></canvas><canvas class="sky" aria-hidden="true"></canvas><div class="stars" aria-hidden="true"></div>
     <div class="identity">
       <p class="role">Diseño gráfico + código</p>
     <div class="hero-name-stage reveal in-view">
       <h1 class="hero-name">
         <span class="hero-name-real" aria-hidden="true">
           <span class="letter-line">
-            <span class="letter" style="animation-delay:0.00s">T</span>
-            <span class="letter" style="animation-delay:0.05s">O</span>
-            <span class="letter" style="animation-delay:0.10s">M</span>
-            <span class="letter" style="animation-delay:0.15s">Á</span>
-            <span class="letter" style="animation-delay:0.20s">S</span>
+            <span class="letter" style="--beat:0.00s">T</span>
+            <span class="letter" style="--beat:0.05s">O</span>
+            <span class="letter" style="--beat:0.10s">M</span>
+            <span class="letter" style="--beat:0.15s">Á</span>
+            <span class="letter" style="--beat:0.20s">S</span>
           </span>
           <span class="letter-line hero-name-blue">
-            <span class="letter" style="animation-delay:0.32s">C</span>
-            <span class="letter" style="animation-delay:0.37s">A</span>
-            <span class="letter" style="animation-delay:0.42s">T</span>
-            <span class="letter" style="animation-delay:0.47s">R</span>
-            <span class="letter" style="animation-delay:0.52s">I</span>
-            <span class="letter" style="animation-delay:0.57s">L</span>
-            <span class="letter" style="animation-delay:0.62s">E</span>
-            <span class="letter" style="animation-delay:0.67s">O</span>
+            <span class="letter" style="--beat:0.32s">C</span>
+            <span class="letter" style="--beat:0.37s">A</span>
+            <span class="letter" style="--beat:0.42s">T</span>
+            <span class="letter" style="--beat:0.47s">R</span>
+            <span class="letter" style="--beat:0.52s">I</span>
+            <span class="letter" style="--beat:0.57s">L</span>
+            <span class="letter" style="--beat:0.62s">E</span>
+            <span class="letter" style="--beat:0.67s">O</span>
           </span>
         </span>
         <span class="sr-only">Tomás Catrileo</span>
@@ -2907,12 +2997,15 @@ function launchPan(){
     const w = sky.width = Math.ceil(hero.clientWidth/unit);
     const h = sky.height = Math.ceil(hero.clientHeight/unit);
     const ctx = sky.getContext('2d');
-    for(let j=0;j<w*h/158;j++){
-      ctx.globalAlpha = .16 + rand()*.65;
-      ctx.fillStyle = colors[j%4];
-      ctx.fillRect(Math.floor(rand()*w),Math.floor(rand()*h),1,1);
+    const distant=hero.querySelector('.sky-depth');
+    distant.width=w;
+    distant.height=h*2;
+    const field=distant.getContext('2d');
+    for(let j=0;j<w*h/79;j++){
+      field.globalAlpha=.16+rand()*.65;
+      field.fillStyle=colors[j%4];
+      field.fillRect(Math.floor(rand()*w),Math.floor(rand()*2*h),1,1);
     }
-    ctx.globalAlpha = 1;
     // Horizonte con franjas de luz y crestas de roca en tres planos.
     for(let x=0;x<w;x++){
       const t=x/w;
@@ -2936,6 +3029,10 @@ function launchPan(){
     const star = document.createElement('i');
     star.style.cssText = 'left:'+x+'%;top:'+y+'%;color:'+colors[i%4]+';--size:'+(9+i%4*5)+'px;animation-delay:-'+i*.37+'s';
     stars.append(star);
+    const high=star.cloneNode();
+    high.style.top=(y-100)+'%';
+    high.style.left=(99-x)+'%';
+    stars.append(high);
   });
   new IntersectionObserver(([e]) => hero.classList.toggle('sleeping',!e.isIntersecting)).observe(hero);
   hero.addEventListener('pointermove',e=>{
@@ -2972,6 +3069,16 @@ function launchPan(){
   });
 }
 launchPan();
+function finishOpening(){
+  document.documentElement.classList.remove('opening');
+  window.removeEventListener('scroll',skipIntroOnScroll);
+}
+function skipIntroOnScroll(){ if(scrollY>30) finishOpening(); }
+if(document.documentElement.classList.contains('opening')){
+  window.addEventListener('scroll',skipIntroOnScroll,{passive:true});
+  document.addEventListener('keydown',finishOpening,{once:true});
+  setTimeout(finishOpening,3900);
+}
 
 const navLinks = [...document.querySelectorAll('#nav-links a')];
 function updateReading(){
