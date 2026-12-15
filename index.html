@@ -1403,7 +1403,7 @@ html { scroll-padding-top:92px }
 }
 .sky,.stars { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:-1 }
 .sky { image-rendering:pixelated }
-.stars i,.orbit-track i,.spark {
+.stars i,.spark {
   position:absolute; width:var(--size,18px); aspect-ratio:1; background:currentColor;
   clip-path:polygon(40% 0,60% 0,60% 30%,70% 30%,70% 40%,100% 40%,100% 60%,70% 60%,70% 70%,60% 70%,60% 100%,40% 100%,40% 70%,30% 70%,30% 60%,0 60%,0 40%,30% 40%,30% 30%,40% 30%);
 }
@@ -1424,11 +1424,6 @@ html { scroll-padding-top:92px }
 .hero-sub p { color:#e2e8ff; max-width:45ch }
 
 .space-art { position:relative; width:100%; aspect-ratio:1; display:grid; place-items:center }
-.orbit-track {
-  position:absolute; width:113%; height:43%; border:1px solid #7eb9ff88;
-  border-radius:50%; transform:rotate(-28deg); pointer-events:none;
-}
-.orbit-track i { --size:32px; left:0; top:50%; translate:-50% -50%; color:#ffe092; rotate:28deg }
 .pan { width:65%; position:relative; display:block; border:0; padding:0; background:none; touch-action:manipulation }
 .pan-flight,.pan-drift,.pan-sprite { display:block; width:100%; overflow:visible }
 .pan-drift { animation:panFloat 5s ease-in-out 1.65s infinite; rotate:9deg }
@@ -1527,7 +1522,6 @@ header.nav {
   .opening .hero-name-blue .letter { --entry: .75em }
   .opening .hero-name-real { animation:impactBeat .35s 2.54s backwards }
   .opening .hero-sub { animation:staggerRise .58s 2.3s backwards }
-  .opening .orbit-track { animation:orbitIn .92s 1.56s backwards }
   .opening .pan-flight { animation:panArrival 1.32s 1.47s cubic-bezier(.22,.65,.28,1) backwards }
   
   .opening .hero-name-blue .letter:last-child::after,
@@ -1547,7 +1541,6 @@ header.nav {
 @keyframes nearStars { from {transform:translateY(94%) scale(1.35)} }
 @keyframes earthRise { from {transform:translateY(43%) scale(1.2);filter:brightness(2)} }
 @keyframes hudDown { from {transform:translateY(-105%)} }
-@keyframes orbitIn { from {opacity:0;transform:rotate(14deg) scale(.15)} }
 @keyframes stamp {
   0% {opacity:0; transform:perspective(5em) translateY(var(--entry,-.8em)) translateZ(2em) rotateX(65deg) scale(1.4)}
   32% {opacity:1; text-shadow:.05em 0 #ff3977,-.05em 0 #12cdff}
@@ -1572,6 +1565,109 @@ header.nav {
   0% {transform:translate(18vw,-10vh) rotate(-28deg);opacity:0}
   25%,55% {opacity:1}
   100% {transform:translate(-48vw,32vh) rotate(-28deg);opacity:0}
+}
+/* Espacio continuo desde el horizonte hasta el pie de página */
+body { background:#060817 }
+main { overflow:clip; background-color:#060817 }
+main > section:not(#inicio),.project-fullscreen-view {
+  --dust:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='364' height='287'%3E%3Cpath fill='%2392bcff' opacity='.47' d='M18 53h2v2h-2zM183 74h3v3h-3zM54 184h2v2h-2zM309 224h2v2h-2zM236 157h2v2h-2zM151 254h2v2h-2zM321 35h2v2h-2z'/%3E%3Cpath fill='%23ffe092' opacity='.38' d='M86 22h2v2h-2zM248 246h3v3h-3zM338 107h2v2h-2z'/%3E%3C/svg%3E");
+  background-image:var(--dust),radial-gradient(ellipse 56% 50% at var(--glow,84% 48%),#15276a 0%,#0a1136 52%,transparent);
+  background-color:#060817;
+}
+main > section:not(#inicio,.gato-espacial-section) { padding-block:clamp(72px,8vw,132px) clamp(46px,5vw,80px) }
+#habilidades { --glow:18% 49% }
+#proyectos { --glow:56% 41% }
+#cv-section { --glow:22% 56% }
+main section[id] .section-label {
+  position:relative; display:flex; align-items:center; gap:16px; width:100%; color:#ffe092;
+  font:700 clamp(12px,1vw,15px)/1.4 var(--font-sans); letter-spacing:.12em;
+  padding:0; border:none; margin:0 0 clamp(30px,4vw,62px);
+}
+.section-label::before { content:attr(data-step); color:#65ceff }
+.section-label::after { content:""; height:2px; flex:1; background:linear-gradient(90deg,#3851a1,#6994f0) }
+#sobre-mi .bio { display:grid; grid-template-columns:1.38fr 1fr; gap:4vw; align-items:center }
+#sobre-mi h2,.chapter { font:normal clamp(58px,7.1vw,110px)/.87 var(--font-pixel); color:#f0f5ff; text-shadow:0 .055em #193175; margin:0 0 .44em; letter-spacing:-.01em }
+#sobre-mi h2 span,.chapter span { color:#32bcff }
+.bio-copy { font-size:clamp(15px,1.2vw,18px); color:#d8e4ff; line-height:1.72; max-width:57ch; display:grid; gap:18px }
+.satellite svg { width:100%; animation:driftSignal 7s ease-in-out infinite; filter:drop-shadow(0 10px #0a1239) }
+.signal,.beacon { animation:twinkle 2.5s steps(3) infinite; transform-box:fill-box; transform-origin:center }
+@keyframes driftSignal { 50% {transform:translateY(-5%) rotate(5deg)} }
+.stats { display:flex; gap:clamp(22px,4vw,68px); margin-top:32px }
+.stats .stat-block { background:none; border:none; padding:0; margin:0; max-width:24ch; flex:1 }
+.stats .stat-block::after { content:none }
+.stats .stat-num { font-size:clamp(52px,5vw,86px); color:#ffe092 }
+.stat-label { color:#c1cfee; font-size:clamp(12px,1vw,15px); margin-top:10px }
+#skills-grid { gap:clamp(18px,2vw,36px) }
+.skill-module,.contact-form-box {
+  border:0; padding:clamp(22px,2.5vw,40px);
+  background:linear-gradient(145deg,#142760f5,#0b1135 70%);
+  box-shadow:inset 0 4px #3a63be,inset 0 -6px #12205b;
+  clip-path:polygon(0 10px,10px 10px,10px 0,calc(100% - 10px) 0,calc(100% - 10px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 10px) calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 10px),0 calc(100% - 10px));
+}
+.skill-module::before,.contact-form-box::before { content:none }
+.skill-module svg { width:64px; margin-bottom:24px; transition:transform .32s }
+.skill-module:hover svg { transform:translateY(-6px) rotate(-6deg) }
+.skill-module:hover { box-shadow:inset 0 4px #73deff,inset 0 -6px #2240a4 }
+.skill-module h3 { text-transform:none; color:#f3f7ff; font-size:clamp(32px,3vw,50px); line-height:1 }
+.skill-module li { margin:0; border:none; padding:9px 0; display:flex; align-items:baseline; gap:12px; background:none; color:#cdd9ff; font-size:clamp(14px,1.06vw,17px) }
+.skill-module li::before { content:""; width:6px; height:6px; background:#38bfff; flex:none }
+.skill-module li:hover { background:none; color:#ffe092 }
+#cartridge-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:64px clamp(30px,5vw,84px) }
+.cartridge-name { margin:0; display:flex; gap:10px; align-items:center; justify-content:space-between; text-align:left }
+.cartridge-name p.tag { font:normal clamp(13px,1.1vw,16px)/1.35 var(--font-sans); color:#d3dfff }
+.cartridge-name time { color:#ffe092; font:24px/1 var(--font-pixel) }
+.cartridge-item.in-view:is(:hover,:focus-visible) { transform:translateY(-9px); filter:drop-shadow(0 12px 22px #325ec044) }
+.cartridge-item.in-view.is-ejecting { transform:translateY(-140px) rotate(-7deg) scale(.87); opacity:0; filter:brightness(2) }
+.cart-title { font-size:clamp(16px,1.7vw,26px) }
+.cv-grid { align-items:start; gap:5vw }
+.social-links { margin:0; min-width:0 }
+.social-links-row { flex-direction:column; align-items:flex-start; gap:10px }
+.social-link { padding:6px 0; font-size:clamp(21px,2vw,32px); line-height:1.16; border:none; color:#dbe7ff }
+.social-link::after { content:" ↗"; color:#44c5ff }
+.social-link:hover { background:none; box-shadow:none; color:#ffe092 }
+.email-copy-row { background:none; border:none; padding:0; margin-block:22px 35px }
+.email-copy-text { overflow-wrap:anywhere; color:#dbe7ff; font-size:clamp(13px,1vw,16px) }
+.email-copy-btn { font-size:19px }
+.cv-download { width:auto; font-size:28px; line-height:1; padding:16px 24px }
+.contact-form-box label { color:#c9e4ff; font-size:23px; line-height:1 }
+.form-control { border:1px solid #304784; background:#070b22; font-size:16px; padding:12px }
+.btn-submit { font-size:30px; padding:14px }
+.project-fullscreen-view { --glow:82% 0% }
+.editorial-header h1 { text-shadow:0 .05em #182963; overflow-wrap:anywhere }
+.ed-kicker,.editorial-meta { color:#b6ceff }
+.ed-label { color:#ffe092 }
+footer { color:#a4b4df!important; border-top-color:#263667!important; line-height:1.6 }
+.pan.away { visibility:hidden }
+.pan-exit { position:fixed; pointer-events:none; z-index:95; transform-origin:center }
+.pan-peek { position:absolute; right:3%; bottom:calc(50% + 1px); width:clamp(78px,10vw,138px); height:clamp(70px,9vw,120px); overflow:hidden; pointer-events:none }
+.pan-peek svg { position:absolute; left:-29%; width:137%; top:100% }
+.pan-peek.show svg { animation:peekPan 3.6s both }
+@keyframes peekPan {
+  0%,100% { transform:translateY(0) }
+  13% { transform:translateY(-48%) }
+  20% { transform:translateY(-34%) }
+  27% { transform:translateY(-41%) }
+  34%,70% { transform:translateY(-38%) }
+  78% { transform:translateY(-42%) }
+  92% { transform:translateY(0) }
+}
+@media(max-width:900px) {
+  #cartridge-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:48px 6vw }
+  .cv-grid { grid-template-columns:minmax(0,1fr); gap:48px }
+  #skills-grid { grid-template-columns:1fr }
+  .skill-module svg { width:48px; float:right; margin:0 0 12px 10px }
+  .skill-module ul { clear:both }
+}
+@media(max-width:740px) {
+  #sobre-mi .bio { grid-template-columns:1fr; gap:0 }
+  .satellite { grid-row:1; width:min(64%,250px); margin:-18px auto 4px }
+  #sobre-mi h2,.chapter { font-size:clamp(47px,13vw,74px) }
+  main section[id] .section-label { gap:9px; font-size:11px; letter-spacing:.06em }
+  .pan-peek { right:0; width:66px; height:60px }
+}
+@media(max-width:560px) {
+  #cartridge-grid { grid-template-columns:minmax(0,1fr); max-width:340px; margin-inline:auto }
+  .cart-title { font-size:21px }
 }
 </style>
 </head>
@@ -1649,7 +1745,6 @@ header.nav {
     </div>
     </div>
     <div class="space-art">
-      <div class="orbit-track" aria-hidden="true"><i></i></div>
       <button type="button" class="pan" aria-label="Hacer girar al gato espacial">
         <span class="pan-flight"><span class="pan-drift"><svg class="pan-sprite" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 598 743" role="presentation">
         <g fill="#ffe092">
@@ -1668,20 +1763,11 @@ header.nav {
 
   <!-- SOBRE MÍ -->
   <section id="sobre-mi">
-    <span class="section-label reveal">SOBRE MÍ</span>
-    <h2 class="reveal glitch-hover">Diseño como proceso para la exploración</h2>
-    <div class="sobre-mi-grid">
+    <span class="section-label reveal" data-step="01">SOBRE MÍ</span>
+    <div class="bio">
       <div>
-        <div class="stat-block reveal">
-          <div class="stat-num">4°</div>
-          <div class="stat-label">Año de Diseño Gráfico — Univ. Diego Portales</div>
-        </div>
-        <div class="stat-block reveal">
-          <div class="stat-num" id="project-count-stat">09</div>
-          <div class="stat-label">Proyectos destacados</div>
-        </div>
-      </div>
-      <div class="reveal flex flex-col gap-6">
+        <h2 class="reveal">Diseño como proceso <span>de exploración</span></h2>
+        <div class="bio-copy reveal">
         <p>
           Estudio Diseño Gráfico en la Universidad Diego Portales. Trabajo entre el diseño editorial, la programación generativa y la electrónica.
         </p>
@@ -1689,27 +1775,71 @@ header.nav {
           Me gusta probar cómo cambia una idea al pasar del papel a la pantalla y de la pantalla a un objeto. Por eso construyo prototipos, desde sistemas gráficos hasta instrumentos que responden al tacto.
         </p>
       </div>
+        <div class="stats"><div class="stat-block reveal">
+          <div class="stat-num">4°</div>
+          <div class="stat-label">Año de Diseño Gráfico — Univ. Diego Portales</div>
+        </div>
+        <div class="stat-block reveal">
+          <div class="stat-num" id="project-count-stat">09</div>
+          <div class="stat-label">Proyectos destacados</div>
+        </div>
+</div>
+      </div>
+      <div class="satellite" aria-hidden="true">
+<svg viewBox="0 0 110 92" fill="none" shape-rendering="crispEdges">
+  <defs>
+    <pattern id="cells" width="8" height="7" patternUnits="userSpaceOnUse">
+      <path fill="#70d9ff" d="M0 0h8v7H0z"/>
+      <path fill="#2444b4" d="M1 1h7v6H1z"/>
+      <path fill="#3284ed" d="M1 1h7v1H2v5H1z"/>
+      <path fill="#142b88" d="M6 4h2v3H4V6h2z"/>
+    </pattern>
+  </defs>
+  <g transform="rotate(-24 55 47)">
+    <path fill="#acbafa" d="M26 45h57v6H26z"/>
+    <path fill="#fff" d="M26 45h57v2H26z"/>
+    <path fill="url(#cells)" stroke="#8de5ff" d="M8 35h32v21H8zM72 35h32v21H72z"/>
+    <path fill="#4d6fe1" d="M52 28h8v42h-8zM49 64h14v3H49z"/>
+    <path fill="#bcd9ff" d="M51 28h3v42h-3zM49 67h14v2H49z"/>
+    <path fill="#df7426" d="M44 33h24v30H44z"/>
+    <path fill="#ffce52" d="M44 33h20v26H44z"/>
+    <path fill="#fff3bc" d="M44 33h20v2H46v24h-2z"/>
+    <path fill="#132048" d="M48 39h16v14H48z"/>
+    <path fill="#4878fa" d="M52 41h8v10h-8zM50 43h12v6H50z"/>
+    <path fill="#79e9ff" d="M52 43h4v4h-4zM56 41h2v2h-2z"/>
+    <path class="beacon" fill="#ff375f" d="M59 55h4v2h-4z"/>
+    <path fill="#d9efff" d="M41 18h30v4h-3v3h-4v3H48v-3h-4v-3h-3zM55 11h2v7h-2z"/>
+    <path fill="#879df6" d="M51 22h17v3h-4v3H53v-3h-2z"/>
+    <path fill="#ffdb63" d="M53 8h6v5h-6z"/>
+    <path class="signal" stroke="#66e5ff" stroke-width="2" d="M49 8V6h3V4h8v2h3v2M44 5V2h4V0h3v-2h10v2h3v2h4v3"/>
+  </g>
+  <path fill="#ffe092" d="M87 60h2v5h5v2h-5v5h-2v-5h-5v-2h5zM15 23h2v3h3v2h-3v3h-2v-3h-3v-2h3z"/>
+  <path fill="#7de4ff" d="M94 13h2v3h3v2h-3v3h-2v-3h-3v-2h3zM43 78h3v3h-3zM23 43h2v2h-2z"/>
+</svg></div>
     </div>
   </section>
 
   <!-- HABILIDADES -->
   <section id="habilidades">
-    <span class="section-label reveal">TECNOLOGÍAS / HARDWARE</span>
+    <span class="section-label reveal" data-step="02">HABILIDADES</span>
+    <h2 class="chapter reveal">Mis <span>herramientas</span></h2>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal-stagger" id="skills-grid"></div>
   </section>
 
   <!-- PROYECTOS -->
   <section id="proyectos">
-    <span class="section-label reveal">PROYECTOS</span>
-    <div class="cartridge-grid reveal-stagger" id="cartridge-grid"></div>
+    <span class="section-label reveal" data-step="03">PROYECTOS</span>
+    <h2 class="chapter reveal">Elige un <span>cartucho</span></h2>
+    <div class="cartridge-grid" id="cartridge-grid"></div>
   </section>
 
   <!-- CV / CONTACTO -->
   <section id="cv-section">
-    <span class="section-label reveal">CONEXIÓN / CV</span>
+    <span class="section-label reveal" data-step="04">CONEXIÓN / CV</span>
 
+    <div class="cv-grid">
     <div class="social-links reveal">
-      <p class="social-links-label">Sígueme para saber más acerca de mis trabajos:</p>
+      <h2 class="chapter">¿Qué <span>hacemos juntos?</span></h2>
       <div class="social-links-row">
         <a href="https://github.com/tomascatri" target="_blank" rel="noopener" class="social-link">
           GITHUB — @tomascatri
@@ -1725,29 +1855,21 @@ header.nav {
         <span class="email-copy-text" id="email-copy-text">tomascatrileo27@gmail.com</span>
         <button type="button" class="email-copy-btn" id="email-copy-btn" onclick="copyEmailToClipboard()">COPIAR CORREO</button>
       </div>
+      <a href="cv/Tomas-Catrileo-CV.pdf" download="Tomas-Catrileo-CV.pdf" class="cv-download" id="cv-btn">Descargar CV</a>
     </div>
-
-    <div class="cv-grid reveal-stagger">
-      <div class="cv-download-box flex flex-col justify-between h-full">
-        <p class="font-pixel text-xl text-yellow-300 mb-6">Si estás interesado en mi currículum, descárgalo aquí:</p>
-        <!-- Sube tu CV en PDF a una carpeta "cv" junto a este index.html, con este
-             mismo nombre de archivo (o cambia el href de abajo por el que uses). -->
-        <a href="cv/Tomas-Catrileo-CV.pdf" download="Tomas-Catrileo-CV.pdf" class="cv-download" id="cv-btn">Descargar CV</a>
-      </div>
-
-      <div class="contact-form-box">
+    <div class="contact-form-box reveal">
         <form id="contact-form" onsubmit="handleContactSubmit(event)">
           <div class="mb-4">
-            <label class="block font-pixel text-lg text-gray-400 mb-2">Tu Nombre/empresa</label>
-            <input type="text" id="form-name" class="form-control" placeholder="Nombre del operador..." required />
+            <label for="form-name" class="block font-pixel text-lg text-gray-400 mb-2">Nombre o empresa</label>
+            <input type="text" id="form-name" class="form-control" placeholder="Tu nombre" required />
           </div>
           <div class="mb-4">
-            <label class="block font-pixel text-lg text-gray-400 mb-2">Tu correo electrónico</label>
-            <input type="email" id="form-email" class="form-control" placeholder="operador@sistema.com" required />
+            <label for="form-email" class="block font-pixel text-lg text-gray-400 mb-2">Tu correo electrónico</label>
+            <input type="email" id="form-email" class="form-control" placeholder="nombre@correo.com" required />
           </div>
           <div class="mb-6">
-            <label class="block font-pixel text-lg text-gray-400 mb-2">Tu consulta</label>
-            <textarea id="form-message" class="form-control h-28 resize-none" placeholder="Escribe tu propuesta o consulta técnica..." required></textarea>
+            <label for="form-message" class="block font-pixel text-lg text-gray-400 mb-2">Tu consulta</label>
+            <textarea id="form-message" class="form-control h-28 resize-none" placeholder="Cuéntame sobre tu proyecto…" required></textarea>
           </div>
           <button type="submit" class="btn-submit" id="btn-submit-text">ENVIAR MENSAJE</button>
         </form>
@@ -2095,10 +2217,15 @@ const SKILLS = [
 
 /* ============ CONSTRUCCIÓN DE HABILIDADES EN GRID ============ */
 const skillsGrid = document.getElementById('skills-grid');
-SKILLS.forEach(mod => {
+const skillArt = [
+  '<path d="M3 3h16v18H3z" fill="#ffdf80"/><path d="M6 6h10v5H6zM6 13h4v5H6zM12 13h4v2h-4zM12 17h4v1h-4z" fill="#13255d"/><path d="M19 6h2v15h-2zM5 21h16v1H5z" fill="#d38a2b"/>',
+  '<path fill="#52cfff" d="M1 3h22v15H1zM10 18h4v2h4v2H6v-2h4z"/><path d="M3 5h18v11H3z" fill="#13255d"/><path d="M5 7h2v2h2v3H7v2H5v-2h2V9H5zM11 12h6v2h-6z" fill="#ffe092"/>',
+  '<path fill="#86abff" d="M1 6h22v13H1zM4 4h16v2H4z"/><path fill="#0b1031" d="M3 8h18v9H3z"/><path fill="#ffda64" d="M4 12h2v2H4zM7 10h2v5H7zM10 9h2v7h-2zM13 11h2v3h-2zM16 10h2v5h-2zM19 12h1v1h-1z"/>'
+];
+SKILLS.forEach((mod,i) => {
   const div = document.createElement('div');
   div.className = 'skill-module reveal';
-  div.innerHTML = `<h3>${mod.title}</h3><ul>${mod.tools.map(t=>`<li>${t}</li>`).join('')}</ul>`;
+  div.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" shape-rendering="crispEdges">${skillArt[i]}</svg><h3>${mod.title}</h3><ul>${mod.tools.map(t=>`<li>${t}</li>`).join('')}</ul>`;
   skillsGrid.appendChild(div);
 });
 
@@ -2118,8 +2245,6 @@ function cartridgeSVG(p){
     <!-- Chasis Plástico de la Consola -->
     <rect x="0" y="5" width="90" height="90" fill="url(#${id}-grad)"/>
     <rect x="5" y="0" width="80" height="5" fill="${p.color}"/>
-    <rect x="0" y="0" width="5" height="5" fill="#080808"/>
-    <rect x="85" y="0" width="5" height="5" fill="#080808"/>
     <rect x="5" y="0" width="80" height="2" fill="rgba(255,255,255,0.2)"/>
     <!-- Etiqueta de la ROM -->
     <rect x="6" y="14" width="78" height="68" fill="#0d0d0d"/>
@@ -2161,7 +2286,7 @@ PROJECTS.forEach((p,i) => {
       </div>
     </div>
     <div class="cartridge-name">
-      <p class="tag">${p.tags[0]}</p>
+      <p class="tag">${p.tags[0]}</p><time>${p.year}</time>
     </div>`;
   btn.addEventListener('click', () => openProject(p, btn));
   grid.appendChild(btn);
@@ -3017,7 +3142,7 @@ function launchPan(){
         const k=t*16+j*7;
         const ridge=Math.floor(y+5+j*h*.022 + 2*Math.sin(k)+Math.sin(3*k)*1.5+rand()*2
           - (Math.pow(Math.abs(t-.5)*2,5)*h*.094));
-        ctx.fillStyle=['#292581','#171747','#080808'][j];
+        ctx.fillStyle=['#292581','#171747','#060817'][j];
         ctx.fillRect(x,ridge,1,h);
         if(j<2 && rand()<.3){ctx.fillStyle=j?'#565bd4':'#669dff';ctx.fillRect(x,ridge,1,1)}
       }
@@ -3079,6 +3204,76 @@ if(document.documentElement.classList.contains('opening')){
   document.addEventListener('keydown',finishOpening,{once:true});
   setTimeout(finishOpening,3900);
 }
+
+// Pan sale del encuadre una vez por visita al inicio. El duplicado es
+// decorativo y sigue visible aunque un desplazamiento rápido oculte el hero.
+function setupPanJourney(){
+  const pan=document.querySelector('.pan');
+  const sprite=pan.querySelector('svg');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let departed=false, flyer=null, previous=scrollY;
+  function copyPan(){
+    const copy=sprite.cloneNode(true);
+    copy.setAttribute('aria-hidden','true');
+    return copy;
+  }
+  function depart(){
+    departed=true;
+    const rect=pan.getBoundingClientRect();
+    const y=rect.top+scrollY-previous;
+    const x=rect.left, size=rect.width;
+    const rotation=getComputedStyle(pan.querySelector('.pan-drift')).transform;
+    finishOpening();
+    pan.classList.add('away');
+    if(reduced.matches || y+rect.height<0 || document.hidden) return;
+    const copy=copyPan();
+    flyer=copy;
+    copy.classList.add('pan-exit');
+    Object.assign(copy.style,{width:size+'px',left:x+'px',top:y+'px'});
+    document.body.append(copy);
+    const dx=innerWidth-x+size*.15;
+    const arc=Math.min(75,innerHeight*.09);
+    const move=copy.animate([
+      {transform:rotation+' rotate(9deg)',offset:0},
+      {transform:'translate('+dx*.22+'px,'+(-arc)+'px) rotate(120deg) scale(.81)',offset:.34},
+      {transform:'translate('+dx*.65+'px,'+arc*.55+'px) rotate(275deg) scale(.56)',offset:.71},
+      {transform:'translate('+dx+'px,'+arc+'px) rotate(385deg) scale(.42)'}
+    ],{duration:1250,easing:'cubic-bezier(.27,.06,.56,1)',fill:'forwards'});
+    move.onfinish=()=>{ copy.remove(); if(flyer===copy) flyer=null; };
+  }
+  function follow(){
+    const now=Math.max(0,scrollY);
+    if(now===0 && departed){
+      departed=false;
+      flyer?.remove();
+      flyer=null;
+      pan.classList.remove('away');
+      if(!reduced.matches) pan.animate([
+        {transform:'translateX(110vw) rotate(120deg) scale(.5)'},
+        {transform:'translateX(-3%) rotate(-6deg)',offset:.8},
+        {transform:'none'}
+      ],{duration:800,easing:'ease-out'});
+    } else if(now>previous && !departed && previous<innerHeight*.65 && !currentOpenProject) depart();
+    previous=now;
+  }
+  window.addEventListener('scroll',follow,{passive:true});
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(({target,isIntersecting})=>{
+      if(!isIntersecting || reduced.matches || currentOpenProject) return;
+      target.querySelector('.pan-peek').classList.add('show');
+      observer.unobserve(target);
+    });
+  },{rootMargin:'0px 0px -12% 0px'});
+  document.querySelectorAll('#habilidades .section-label,#cv-section .section-label').forEach(label=>{
+    const windowEl=document.createElement('span');
+    windowEl.className='pan-peek';
+    windowEl.setAttribute('aria-hidden','true');
+    windowEl.append(copyPan());
+    label.append(windowEl);
+    observer.observe(label);
+  });
+}
+setupPanJourney();
 
 const navLinks = [...document.querySelectorAll('#nav-links a')];
 function updateReading(){
