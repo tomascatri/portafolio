@@ -1279,7 +1279,7 @@ footer { color:#a4b4df!important; border-top-color:#263667!important; line-heigh
   #sobre-mi .bio-copy { margin-top:30px }
   #sobre-mi h2,.chapter { font-size:clamp(47px,13vw,74px) }
   main section[id] .section-label { gap:9px; font-size:11px; letter-spacing:.06em }
-  .pan-peek { right:1%; width:70px }
+  .pan-peek { right:clamp(54px,16vw,85px); width:70px }
 }
 @media(max-width:560px) {
   #cartridge-grid { grid-template-columns:minmax(0,1fr); max-width:340px; margin-inline:auto }
@@ -1288,6 +1288,17 @@ footer { color:#a4b4df!important; border-top-color:#263667!important; line-heigh
 /* Portada. El desplazamiento es nativo; la escena interpola la expansión. */
 :root{--ink:#03050e;--lemon:#ffdd00;--ease:cubic-bezier(.2,.76,.16,1);--edge:clamp(18px,4vw,88px);--ui:Arial,Helvetica,sans-serif}
 html,body{overflow-x:clip}
+main>section:not(#inicio){scroll-margin-top:50px}
+header.nav{transition:top .48s var(--ease)}
+header.nav.compact{top:14px}
+header.nav.compact #sound-toggle{visibility:hidden;opacity:0;transform:translateY(-12px);pointer-events:none}
+header.nav.compact .actions{pointer-events:none}
+header.nav.compact #nav-burger{pointer-events:auto}
+#sound-toggle{transition:visibility .35s,opacity .3s,transform .44s var(--ease)}
+@media(max-width:800px){
+  main>section:not(#inicio){scroll-margin-top:36px}
+  #proyectos .pan-peek{right:62px}
+}
 
 html:has(dialog.layer[open]){overflow:hidden}
 :focus-visible{outline:2px solid var(--lemon);outline-offset:6px}
@@ -2882,6 +2893,7 @@ setupPanJourney();
 
 const navLinks = [...document.querySelectorAll('#nav-links a')];
 function updateReading(){
+  document.querySelector('header.nav').classList.toggle('compact',scrollY>innerHeight*.7);
   const distance = document.documentElement.scrollHeight - innerHeight;
   document.documentElement.style.setProperty('--read',Math.min(1,Math.max(0,scrollY / Math.max(1,distance))));
   const active = navLinks.filter(link => document.querySelector(link.hash).getBoundingClientRect().top <= innerHeight*.35).pop();
@@ -3031,7 +3043,7 @@ updateReading();
   }
   let w,h,hw,hh,span,tx,ty,unit;
   const pointer={x:.5,y:.5,u:.5,v:.5};
-  let progress=0, hover=0, over=false, visible=true, frame=0, then=0, painted=-1;
+  let lastField=0, progress=0, hover=0, over=false, visible=true, frame=0, then=0, painted=-1;
   function measure(){
     w=stage.clientWidth;h=stage.clientHeight;span=Math.max(1,hero.offsetHeight-h);
     portal.style.width=portal.style.height='';
@@ -3077,13 +3089,13 @@ updateReading();
     const X=w*pointer.x,Y=h*(pointer.y-.5);
     const spread=hh*1.2+p*h*.55,top=h*.5;
     const left=Math.max(0,w*.5-hw-p*w*.53-100);
-    const step=Math.max(3,w/340);
+    const step=Math.max(3,w/290);
     ctx.globalCompositeOperation='source-over';
     const grad=ctx.createLinearGradient(0,0,w,0);
     grad.addColorStop(0,'#040c26');grad.addColorStop(.38,'#123f87');grad.addColorStop(.54,'#071537');grad.addColorStop(.7,'#183b70');grad.addColorStop(1,'#030915');
     ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
     ctx.globalCompositeOperation='lighter';
-    const n=w<720?60:92;
+    const n=w<720?56:84;
     for(let j=0;j<n;j++){
       const v=j/n-.5,phase=t*.54+v*6;
       ctx.beginPath();
@@ -3137,14 +3149,15 @@ updateReading();
     portal.style.borderRadius=(1-p)*14+'px';
     const fade=smooth((progress-.06)/.48);
     labels.forEach((el,i)=>{
+      if((fade===0||fade===1)&&el.style.opacity===String(1-fade))return;
       el.style.opacity=1-fade;
       el.style.transform='translateY('+((i<2?-1:1)*fade*46)+'px)';
       if(el.inert!==(fade>.92))el.inert=fade>.92;
     });
     surname.style.opacity=smooth((birth-1.12)/.36);
     if(!still&&progress<.1&&clock-wordTime>3.35){wordTime=clock;rotateWord()}
-    if(painted<0||now-painted>31||birth<1.65){
-      if(p<.98)background(clock);
+    if(painted<0||now-painted>14||birth<1.65){
+      if(p<.98 && (birth<1.65 || painted<0 || now-lastField>31)){background(clock);lastField=now}
       if(!previewing||peek.readyState<2||p<.45)drawSignal(clock,p);
       painted=now;
     }
