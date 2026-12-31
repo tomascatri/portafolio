@@ -1468,14 +1468,7 @@ main>section#proyectos:not(#inicio,.gato-espacial-section) .section-label{margin
 .stage:not(.gpu){background:radial-gradient(ellipse at 70% 30%,#133566,transparent 52%),radial-gradient(ellipse at 18% 78%,#112247,transparent 44%),var(--ink)}
 .stage:not(.gpu) #atmos{background-image:radial-gradient(#a3bcdd77 .7px,transparent 1px),radial-gradient(#ffdf8366 .75px,transparent 1px);background-size:93px 69px,137px 169px}
 .orbit{opacity:.42}
-.crossing,.crossing body{overflow:hidden!important;scroll-behavior:auto!important}
-.crossing #portal:focus-visible{outline:none}
-.crossing header,.crossing main{pointer-events:none}
-.crossing .stage .pan,.departing .explore,.departing .orbit{opacity:0;transition:opacity .18s}
-.cross-layer,.cross-veil{position:fixed;inset:0;z-index:99990;overflow:hidden}
-.cross-veil{background:radial-gradient(ellipse at center,#0b2353,#030714);z-index:auto}
 .case-flight{position:fixed;object-fit:cover;z-index:99991;pointer-events:auto}
-.cross-layer img{position:absolute;object-fit:cover;border-radius:16px}
 @media(max-width:800px),(max-aspect-ratio:1/1){
   #hero-title{font-size:min(16.6vw,12svh);top:66%}
   .disciplines{font-size:min(10.7vw,7.6svh)}
@@ -1484,6 +1477,25 @@ main>section#proyectos:not(#inicio,.gato-espacial-section) .section-label{margin
   #hero-title{font-size:14svh}
   .disciplines{font-size:8svh}
 }
+
+.orbit-gallery{inset:0;z-index:5;pointer-events:none}
+.orbit-gallery img{position:absolute;left:0;top:0;object-fit:cover;will-change:transform}
+.orbit-gallery strong{position:absolute;left:50%;top:50%;color:#ffdd00;font:400 min(12vw,14svh)/1 var(--font-pixel)}
+@media(prefers-reduced-motion:no-preference){
+  #inicio{height:255svh;background:transparent;z-index:1;pointer-events:none}
+  #inicio .stage{background:transparent}
+  #inicio .stage::before{content:'';position:absolute;inset:0;background:#03050e;opacity:var(--sky,1)}
+  #inicio .stage:not(.gpu)::before{background:radial-gradient(ellipse at 70% 30%,#133566,transparent 52%),#03050e}
+  #inicio :is(a,button){pointer-events:auto}
+  #proyectos{margin-top:-100svh;min-height:100svh}
+  #proyectos .cartridge-item[aria-current=true] .cartridge-art{opacity:var(--arrived,1)}
+  #proyectos .reveal{opacity:1;transform:none;transition:none}
+  #proyectos .section-label:after{animation:none}
+  .stage [inert],.stage [inert] a{pointer-events:none!important}
+  .orbit-gallery{overflow:hidden}
+}
+@media(prefers-reduced-motion:no-preference) and (max-width:800px){#inicio{height:260svh}}
+@media(prefers-reduced-motion:reduce){.orbit-gallery{display:none}}
 </style>
 </head>
 <body class="scanlines-overlay">
@@ -1500,9 +1512,9 @@ main>section#proyectos:not(#inicio,.gato-espacial-section) .section-label{margin
   <button class="round dismiss" aria-label="Cerrar menú" autofocus>×</button>
   <nav id="nav-links">
     <a href="#inicio">Inicio</a>
+    <a href="#proyectos">Proyectos</a>
     <a href="#sobre-mi">Sobre mí</a>
     <a href="#habilidades">Habilidades</a>
-    <a href="#proyectos">Proyectos</a>
     <a href="#cv-section">Contacto y CV</a>
   </nav>
 </dialog>
@@ -1538,13 +1550,25 @@ main>section#proyectos:not(#inicio,.gato-espacial-section) .section-label{margin
       </svg></span></span>
       </button>
       <h1 id="hero-title" aria-label="Tomás Catrileo"><span aria-hidden="true">Tomás</span> <span aria-hidden="true">Catrileo</span></h1>
-      <a class="advance" href="#sobre-mi" aria-label="Bajar a Sobre mí"><svg width="32" height="32" viewBox="0 0 9 9" fill="currentColor"><path d="M4 0h1v7H4zM1 4h1v1H1zM2 5h1v1H2zM3 6h1v1H3zM4 7h1v1H4zM5 6h1v1H5zM6 5h1v1H6zM7 4h1v1H7z"/></svg></a>
+      <a class="advance" href="#proyectos" aria-label="Bajar a Proyectos"><svg width="32" height="32" viewBox="0 0 9 9" fill="currentColor"><path d="M4 0h1v7H4zM1 4h1v1H1zM2 5h1v1H2zM3 6h1v1H3zM4 7h1v1H4zM5 6h1v1H5zM6 5h1v1H6zM7 4h1v1H7z"/></svg></a>
+    </div>
+  </section>
+
+  <!-- PROYECTOS -->
+  <section id="proyectos">
+    <span class="section-label reveal" data-step="01">PROYECTOS</span>
+    <h2 class="chapter reveal">Elige un <span>cartucho</span></h2>
+    <div class="cartridge-grid" id="cartridge-grid" role="group" aria-label="Proyectos" aria-roledescription="ruleta"></div>
+    <div class="wheel-controls">
+      <button class="round" type="button" aria-label="Proyecto anterior">←</button>
+      <output aria-live="polite" aria-atomic="true"></output>
+      <button class="round" type="button" aria-label="Proyecto siguiente">→</button>
     </div>
   </section>
 
   <!-- SOBRE MÍ -->
   <section id="sobre-mi">
-    <span class="section-label reveal" data-step="01">SOBRE MÍ</span>
+    <span class="section-label reveal" data-step="02">SOBRE MÍ</span>
     <div class="bio">
       <div>
         <h2 class="reveal">Diseño como proceso <span>de exploración</span></h2>
@@ -1572,21 +1596,9 @@ main>section#proyectos:not(#inicio,.gato-espacial-section) .section-label{margin
 
   <!-- HABILIDADES -->
   <section id="habilidades">
-    <span class="section-label reveal" data-step="02">HABILIDADES</span>
+    <span class="section-label reveal" data-step="03">HABILIDADES</span>
     <h2 class="chapter reveal">Mis <span>herramientas</span></h2>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal-stagger" id="skills-grid"></div>
-  </section>
-
-  <!-- PROYECTOS -->
-  <section id="proyectos">
-    <span class="section-label reveal" data-step="03">PROYECTOS</span>
-    <h2 class="chapter reveal">Elige un <span>cartucho</span></h2>
-    <div class="cartridge-grid" id="cartridge-grid" role="group" aria-label="Proyectos" aria-roledescription="ruleta"></div>
-    <div class="wheel-controls">
-      <button class="round" type="button" aria-label="Proyecto anterior">←</button>
-      <output aria-live="polite" aria-atomic="true"></output>
-      <button class="round" type="button" aria-label="Proyecto siguiente">→</button>
-    </div>
   </section>
 
   <!-- CV / CONTACTO -->
@@ -2086,16 +2098,24 @@ PROJECTS.forEach((p,i) => {
     const target={ArrowUp:current-1,ArrowDown:current+1,ArrowLeft:current-1,ArrowRight:current+1,Home:0,End:total-1}[e.key];
     if(typeof target==='number'){e.preventDefault();select(target,true)}
   });
+  let lastPageScroll=-Infinity;
+  window.addEventListener('scroll',()=>lastPageScroll=performance.now(),{passive:true});
   grid.parentElement.addEventListener('wheel',e=>{
     if(e.ctrlKey || !grid.contains(e.target) && !list.contains(e.target))return;
     const horizontal=Math.abs(e.deltaX)>Math.abs(e.deltaY);
     // Dejar pasar la rueda al aproximarse a la sección y en sus extremos.
     const bounds=grid.getBoundingClientRect();
-    if(!horizontal && (bounds.top<0 || bounds.bottom>innerHeight))return;
+    const offset=grid.parentElement.getBoundingClientRect().top;
+    if(!horizontal && (offset>2||offset< -80||bounds.top<0||bounds.bottom>innerHeight))return;
+    // Un gesto que llega desde otra sección sigue desplazando la página.
+    if(!horizontal && performance.now()-lastPageScroll<240)return;
+    if(!horizontal && !grid.parentElement.contains(document.activeElement) && !e.target.closest('.cartridge-item'))return;
     const delta=(horizontal?e.deltaX:e.deltaY)*(e.deltaMode?18:1);
+    if(!horizontal && (Math.abs(delta)>190 || e.deltaMode===2))return;
     const now=performance.now();
     if(!horizontal && (current===0&&delta<0 || current===total-1&&delta>0))return;
     if(now-last>200)accumulated=0;
+    else if(!horizontal&&now<lock)return;
     last=now;
     e.preventDefault();
     if(now<lock)return;
@@ -2983,7 +3003,7 @@ function setupPanJourney(){
   function depart(){
     departed=true;
     const rect=pan.getBoundingClientRect();
-    const y=rect.top+Math.max(0,scrollY-innerHeight*1.15);
+    const y=rect.top+Math.max(0,scrollY-(document.getElementById('inicio').offsetHeight-innerHeight));
     const x=rect.left, size=rect.width;
     const drift=getComputedStyle(pan.querySelector('.pan-drift')).transform;
     const rotation=drift==='none' ? '' : drift;
@@ -3094,7 +3114,7 @@ function makeSpace(canvas) {
   const common=`#version 300 es
 precision highp float;
 uniform vec2 res,mouse,gate;
-uniform float time,travel,heat,flow;
+uniform float time,travel,heat,flow,aperture;
 #define TAU 6.2831853
 mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}
 `;
@@ -3108,11 +3128,11 @@ mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}
     gl.linkProgram(p);
     if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
     const loc={};
-    for(const key of ['res','mouse','gate','time','travel','heat','flow'])loc[key]=gl.getUniformLocation(p,key);
-    return (t,x,y,a,b,k,h,v)=>{
+    for(const key of ['res','mouse','gate','time','travel','heat','flow','aperture'])loc[key]=gl.getUniformLocation(p,key);
+    return (t,x,y,a,b,k,h,v,light)=>{
       gl.useProgram(p);gl.uniform2f(loc.res,canvas.width,canvas.height);
       gl.uniform2f(loc.mouse,x,1-y);gl.uniform2f(loc.gate,a,b);
-      gl.uniform1f(loc.time,t);gl.uniform1f(loc.travel,k);gl.uniform1f(loc.heat,h);gl.uniform1f(loc.flow,v);
+      gl.uniform1f(loc.time,t);gl.uniform1f(loc.travel,k);gl.uniform1f(loc.heat,h);gl.uniform1f(loc.flow,v);gl.uniform1f(loc.aperture,light);
     };
   }
   const texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);
@@ -3165,7 +3185,7 @@ void main(){
   float pulse=(.36+ridge*.9)*pow(rays,2.)*2.4*smoothstep(.01,.12,r);
   sky+=plume*exp(-max(0.,edge)*12.)*(.05+.22*heat)*pulse;
   vec3 core=sky*.86+plume*pulse+vec3(.01,.035,.09);
-  color=vec4(mix(sky,core,inside)+.012*(n(gl_FragCoord.xy)-.5),1.);
+  color=vec4(mix(sky,core,inside*aperture)+.012*(n(gl_FragCoord.xy)-.5),1.);
 }`);
   const points=link(`
 out vec4 tint;
@@ -3201,7 +3221,7 @@ void main(){
   gl_PointSize=max(1.,size*(1.+local+mask*.38)*min(res.x,res.y)/770.);
   gl_Position=vec4(p*2./ratio,0.,1.);
   tint=vec4(mix(vec3(.29,.58,1.),vec3(1.,.84,.29),step(.91,hash(i+2.3))),
-    fade*sparkle*(i<1700.?.83:.145)*(.65+local+mask*1.6));
+    fade*sparkle*(i<1700.?.83:.145)*(.65+local+mask*aperture*1.6));
 }`,`
 in vec4 tint;
 out vec4 color;
@@ -3263,7 +3283,7 @@ void main(){float f=1.-smoothstep(.08,.51,length(gl_PointCoord-.5));color=vec4(t
   menu.querySelectorAll('a').forEach(a=>a.onclick=()=>{tick();menu.close()});
 
   const field=$('#atmos'),cover=$('#portal-cover');
-  let space=null,flight=null,energy=0;
+  let space=null,energy=0;
   function setup(){
     try{space=makeSpace(field)}catch(err){console.warn('WebGL',err);space=null}
     stage.classList.toggle('gpu',!!space);
@@ -3275,72 +3295,105 @@ void main(){float f=1.-smoothstep(.08,.51,length(gl_PointCoord-.5));color=vec4(t
   const syncCover=()=>{cover.src=card().querySelector('.wide-cover').src};
   syncCover();
   new MutationObserver(syncCover).observe(grid,{subtree:true,attributes:true,attributeFilter:['aria-current']});
-  function finish(){
-    flight?.layer?.remove();
-    document.documentElement.classList.remove('crossing');
-    flight=null;
-    stage.classList.remove('departing');
-    cover.style.opacity='0';
-    portal.style.visibility='';
-    $('#proyectos').scrollIntoView({behavior:'instant'});
-    card().focus({preventScroll:true});
-    progress=0;
-    measure();
-  }
-  portal.onclick=()=>{
-    if(flight)return;
-    if(!cover.naturalWidth){
-      cover.decode().catch(()=>{});
-    }
-    tick();
-    if(reduce.matches){finish();return}
-    document.documentElement.classList.add('crossing');
-    stage.classList.add('departing');
-    flight={start:performance.now(),from:progress};
-    wake();
-  };
-  function dock(){
-    if(!flight||flight.layer)return;
-    const layer=document.createElement('div');
-    layer.className='cross-layer';layer.setAttribute('aria-hidden','true');
-    const veil=document.createElement('div'),photo=cover.cloneNode();
-    photo.removeAttribute('id');veil.className='cross-veil';
-    const r=portal.getBoundingClientRect();
-    if(space){
-      // Transferencia de un único fotograma al desacoplar la cámara.
-      const still=document.createElement('canvas');still.width=field.width;still.height=field.height;
-      still.style.cssText='width:100%;height:100%;display:block';
-      still.getContext('2d').drawImage(field,0,0);
-      veil.append(still);
-    }
-    layer.append(veil,photo);document.body.append(layer);
-    flight.layer=layer;
-    const old=flight;
-    const row=$('#proyectos');
-    for(const el of row.querySelectorAll('.wheel-index,.wheel-controls,.chapter,.section-label')){
-      go(el,[{opacity:0,translate:'0 20px'},{opacity:1,translate:'0 0'}],650,150);
-    }
-    const place=rect=>({left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px'});
-    Object.assign(photo.style,place(r));
-    // La imagen permanece en coordenadas de pantalla mientras cambia el contenido inferior.
-    $('#proyectos').scrollIntoView({behavior:'instant'});
-    const art=card().querySelector('.cartridge-art');
-    const wide=card().querySelector('.wide-cover').offsetWidth>0;
-    const end=wide?art.getBoundingClientRect():art.querySelector('image').getBoundingClientRect();
-    const close=()=>{if(flight===old)finish()};
-    const anim=photo.animate([
-      {...place(r),borderRadius:'16px',transform:'none'},
-      {transform:'perspective(1200px) rotateY(-4deg) scale(1.018)',offset:.38},
-      {...place(end),borderRadius:wide?'14px':'0',transform:'none'}
-    ],{duration:880,easing:'cubic-bezier(.23,.77,.18,1)',fill:'forwards'});
-    veil.animate([{opacity:1},{opacity:0}],{duration:720,fill:'forwards'});
-    anim.finished.then(close,close);
-  }
-  document.addEventListener('keydown',e=>{
-    if(!flight)return;
-    if(e.key==='Escape'||e.key==='Tab'){e.preventDefault();finish()}
+  // El botón y la rueda recorren exactamente la misma distancia del documento.
+  const projects=$('#proyectos');
+  const rail=document.createElement('div');
+  rail.className='orbit-gallery';rail.setAttribute('aria-hidden','true');
+  const title=document.createElement('strong');
+  title.textContent='Proyectos';
+  const tiles=[...grid.children].map(item=>{
+    const image=document.createElement('img');
+    image.alt='';image.src=item.querySelector('.wide-cover').src;
+    rail.append(image);
+    return {image,item};
   });
-  window.addEventListener('resize',()=>{if(flight)finish()});
+  rail.append(title);stage.append(rail);
+  let pendingFocus=false,landingTimer=0;
+  function settleFocus(){
+    if(!pendingFocus)return;
+    pendingFocus=false;
+    if(Math.abs(projects.getBoundingClientRect().top)<3)card().focus({preventScroll:true});
+  }
+  function requestProjects(e){
+    e.preventDefault();
+    tick();pendingFocus=true;
+    projects.scrollIntoView({behavior:reduce.matches?'instant':'smooth',block:'start'});
+    if(reduce.matches)settleFocus();
+    else {clearTimeout(landingTimer);landingTimer=setTimeout(settleFocus,1450)}
+  }
+  portal.onclick=requestProjects;
+  $('.advance').onclick=requestProjects;
+  window.addEventListener('scrollend',settleFocus);
+  projects.addEventListener('focusin',e=>{
+    if(!reduce.matches && e.target.matches(':focus-visible') && projects.getBoundingClientRect().top>4){
+      projects.scrollIntoView({behavior:'instant',block:'start'});
+      progress=1;wake();
+    }
+  });
+  // El arco se calcula sobre la portada activa para conservar la selección al volver.
+  function compose(q,open,fade,still){
+    const expand=smooth((q-.43)/.24);
+    const land=smooth((q-.715)/.285);
+    const emerge=smooth((q-.47)/.17);
+    const reveal=smooth((q-.789)/.18);
+
+    const inArc=!still&&q>.38&&q<1;
+    rail.hidden=!inArc;
+    const opacity=1-reveal;
+    projects.style.setProperty('--arrived',still?1:smooth((q-.928)/.059));
+    field.style.opacity=opacity;
+    stage.style.setProperty('--sky',opacity);
+    stage.style.visibility=!still&&q>=1?'hidden':'';
+    portal.style.opacity=1-smooth((q-.435)/.044);
+    portal.style.pointerEvents=q>.39?'none':'auto';
+    portal.inert=q>.39;
+    $('.explore').style.opacity=1-smooth(q/.17);
+    $('.orbit').style.opacity=(1-fade)*.42;
+    projects.style.pointerEvents=!still&&q<.977?'none':'';
+    if(!inArc)return;
+    const active=card(),index=tiles.findIndex(t=>t.item===active);
+    const narrow=w<720,turn=(q-.68)*4.1;
+    const theta=1.62+turn;
+    const radiusX=w*(narrow?.454:.374),radiusY=h*(narrow?.33:.335);
+    const size=Math.min(w*(narrow?.31:.186),h*.36);
+    const centerX=w*.5,centerY=h*.5;
+    const fullW=2*mix(hw,w*.409,open),fullH=2*mix(hh,Math.min(h*.383,w*.32),open);
+    const bounds=projects.getBoundingClientRect();
+    const desktop=active.querySelector('.wide-cover').offsetWidth>0;
+    const data=tiles.map(({item},i)=>{
+      let d=(i-index+tiles.length)%tiles.length;
+      if(d>4)d-=tiles.length;
+      const angle=theta+d*2*Math.PI/tiles.length;
+      const depth=(1+Math.sin(angle))/2;
+      const width=size*(.56+.44*depth);
+      const end=desktop?item.querySelector('.cartridge-art'):item.querySelector('image');
+      const r=end.getBoundingClientRect();
+      const destX=r.left+r.width/2,destY=r.top+r.height/2-bounds.top*(1-land);
+      const a=d===0?expand:emerge;
+      const fromX=d===0?centerX:centerX-Math.sign(d)*w*(.79+.18*Math.abs(d));
+      const fromY=d===0?centerY:centerY+.18*h;
+      const arcX=centerX+Math.cos(angle)*radiusX;
+      const arcY=centerY+Math.sin(angle)*radiusY;
+      // Las portadas secundarias salen por su tangente sin atravesar la portada activa.
+      const x=mix(mix(fromX,arcX,a),d===0?destX:arcX+Math.cos(angle)*w*.28,land);
+      const y=mix(mix(fromY,arcY,a),d===0?destY:arcY+Math.sin(angle)*h*.32,land);
+      const widthNow=mix(mix(d===0?fullW:width*1.2,width,a),d===0?r.width:width*.60,land);
+      const heightNow=mix(mix(d===0?fullH:width*.68,width*.56,a),d===0?r.height:width*.34,land);
+      const alpha=d===0?smooth((q-.39)/.05)*(1-smooth((q-.932)/.068)):
+        emerge*(.47+.52*depth)*(1-smooth((q-.735)/.115));
+      return {x,y,widthNow,heightNow,alpha,depth,d};
+    });
+    data.forEach(({x,y,widthNow,heightNow,alpha,depth,d},i)=>{
+      const style=tiles[i].image.style;
+      style.opacity=alpha;
+      style.zIndex=d===0?12:Math.round(depth*10);
+      style.width=widthNow+'px';style.height=heightNow+'px';
+      style.borderRadius=Math.min(14,widthNow*.045)+'px';
+      style.transform='translate3d('+(x-widthNow/2)+'px,'+(y-heightNow/2)+'px,0)';
+    });
+    title.style.opacity=smooth((q-.54)/.108)*(1-smooth((q-.72)/.102));
+    title.style.transform='translate(-50%,-50%) scale('+(1+.26*(.68-q))+')';
+  }
   const word=$('.disciplines span'), words=['código','interacción','movimiento','electrónica'];
   let wi=0,clock=0,wordTime=0;
   function rotateWord(){
@@ -3381,48 +3434,49 @@ void main(){float f=1.-smoothstep(.08,.51,length(gl_PointCoord-.5));color=vec4(t
     if(!visible||document.hidden||menu.open){then=0;return}
     const dt=Math.min(.05,(now-then)/1000||.016);then=now;
     const still=reduce.matches;
-    if(still&&flight){finish();return}
     if(still){birth=2;hover=0;pointer.u=pointer.v=pointer.x=pointer.y=.5}
     else{clock+=dt;birth=Math.min(2,birth+dt)}
-    const elapsed=flight?Math.max(0,now-flight.start):0;
     const target=still?0:clip(scrollY/span);
-    progress=flight?mix(flight.from,1,1-(1-clip(elapsed/740))**3):mix(progress,target,still?1:1-Math.exp(-dt*11));
+    progress=mix(progress,target,still?1:1-Math.exp(-dt*13));
+    if(Math.abs(progress-target)<.0006)progress=target;
+    if(!still&&scrollY>span+h*.16)progress=1;
     const damp=1-Math.exp(-dt*6);
     energy=mix(energy,clip(5*Math.hypot(pointer.x-pointer.u,pointer.y-pointer.v)),damp);
     pointer.x=mix(pointer.x,pointer.u,damp);pointer.y=mix(pointer.y,pointer.v,damp);
     hover=mix(hover,over&&!still?1:0,damp);
-    const p=smooth(progress/.96),start=1-(1-clip(birth/.88))**3;
+    const p=smooth(progress/.36),start=1-(1-clip(birth/.88))**3;
     const rw=mix(hw,w*.409,p)*(.15+.85*start)+hover*9*(1-p);
     const rh=mix(hh,Math.min(h*.383,w*.32),p)*(.1+.9*start)+hover*6*(1-p);
     portal.style.width=rw*2+'px';portal.style.height=rh*2+'px';
     marks.style.width=(rw*2+18)+'px';marks.style.height=(rh*2+18)+'px';
     marks.style.opacity=(1-p)*start;
-    cover.style.opacity=flight?Math.max(smooth((flight.from-.49)/.45),smooth((elapsed-260)/525)):smooth((progress-.49)/.45);
+    cover.style.opacity=smooth((progress-.16)/.245);
     cover.style.transform='scale('+(1+.24*(1-Number(cover.style.opacity)))+')';
-    const fade=smooth((progress-.03)/.48);
+    const fade=smooth((progress-.012)/.203);
+    compose(progress,p,fade,still);
     for(const [i,el] of labels.entries()){
       if((fade===0||fade===1)&&el.style.opacity===String(1-fade))continue;
       el.style.opacity=1-fade;
       el.style.transform='translateY('+((i<2?-1:1)*fade*46)+'px)';
       el.inert=fade>.92;
     }
-    if(!still&&!flight&&progress<.1&&clock-wordTime>3.35){wordTime=clock;rotateWord()}
-    space?.draw(w,h,dt,clock,pointer.x,pointer.y,rw/w,rh/h,p,hover,energy);
-    if(flight&&elapsed>=850){dock();return}
-    if(!still)wake();
+    if(!still&&progress<.1&&clock-wordTime>3.35){wordTime=clock;rotateWord()}
+    if(progress<.98)space?.draw(w,h,dt,clock,pointer.x,pointer.y,rw/w,rh/h,p,hover,energy,1-smooth((progress-.31)/.17));
+    if(!still&&(progress<1||target<1))wake();
   }
 
   portal.onpointerenter=()=>over=true;
   portal.onpointerleave=()=>over=false;
-  stage.addEventListener('pointermove',e=>{
+  window.addEventListener('scroll',()=>{if(!reduce.matches&&scrollY<=span+1)wake()},{passive:true});
+  window.addEventListener('pointermove',e=>{
     if(reduce.matches)return;
     pointer.u=e.clientX/w;pointer.v=e.clientY/h;
   });
-  stage.onpointerleave=()=>pointer.u=pointer.v=.5;
+  document.documentElement.onpointerleave=()=>pointer.u=pointer.v=.5;
   new IntersectionObserver(([entry])=>{
     visible=entry.isIntersecting;
     hero.classList.toggle('sleeping',!visible);
-    if(!visible && flight && !flight.layer)finish();
+    if(!visible && scrollY>span && !reduce.matches){progress=1;compose(1,1,1,false)}
     if(visible){then=0;wake()}else{cancelAnimationFrame(frame);frame=0}
   }).observe(stage);
   new ResizeObserver(measure).observe(stage);
